@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Application isolée</title>
+  <style>
+    body { margin: 0; }
+    iframe { display: block; width: 100%; height: 100vh; border: 0; }
+  </style>
+</head>
+<body>
+<script>
+  let port;
+  let preview;
+  let iconSource = '';
+  let scheme = 'light';
+  const prelude = theme => `<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    color-scheme: ${theme} !important;
+    --color-background-primary: light-dark(#fff, #242424);
+    --color-background-secondary: light-dark(#f1f3f8, #303030);
+    --color-text-primary: light-dark(#222934, #f7f7f7);
+    --color-text-secondary: light-dark(#536075, #bcbcbc);
+    --color-border-primary: light-dark(#8ca0ce, #676767);
+    --color-border-secondary: light-dark(#d3dae7, #454545);
+    --color-text-info: light-dark(#345391, #79ddbb);
+    --color-background-info: light-dark(#e5ecfc, #32423c);
+    --color-ring-primary: var(--color-text-info);
+  }
+  body { margin: 0; accent-color: var(--color-text-info); background: var(--color-background-primary); color: var(--color-text-primary); font-family: system-ui, sans-serif; }
+</style>
+<script>
+  addEventListener('DOMContentLoaded', () => {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+    const report = () => parent.postMessage({ height: document.body.getBoundingClientRect().height }, '*');
+    new ResizeObserver(report).observe(document.body);
+    report();
+  });
+<\/script>`;
+
+  function show(html) {
+    if (typeof html !== 'string') return;
+    const frame = document.createElement('iframe');
+    frame.title = 'Contenu interactif';
+    frame.sandbox.add('allow-scripts');
+    frame.referrerPolicy = 'no-referrer';
+    const content = html.replace(/<script\b(?=[^>]*\bid=(["'])codex-visualization-lucide\1)[^>]*\bsrc=(["'])https:\/\/unpkg\.com\/lucide@[^"' ]+\2[^>]*>\s*<\/script\s*>/gi, '');
+    const icons = iconSource && /data-lucide|\blucide\b/i.test(html)
+      ? '<script>' + iconSource.replace(/<\/script/gi, '<\\/script') + '<\/script>'
+      : '';
+    frame.srcdoc = prelude(scheme) + icons + content;
+    if (preview) preview.replaceWith(frame);
+    else document.body.append(frame);
+    preview = frame;
+  }
+
+  addEventListener('message', event => {
+    if (event.source === parent && !port && event.data?.type === 'app-block' && event.ports.length === 1) {
+      port = event.ports[0];
+      iconSource = typeof event.data.iconSource === 'string' ? event.data.iconSource : '';
+      scheme = event.data.scheme === 'dark' ? 'dark' : 'light';
+      port.onmessage = ({ data }) => show(data);
+      show(event.data.html);
+    } else if (preview && event.source === preview.contentWindow && Number.isFinite(event.data?.height)) {
+      port?.postMessage(event.data.height);
+    }
+  });
+</script>
+</body>
+</html>

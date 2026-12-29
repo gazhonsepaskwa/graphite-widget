@@ -1,0 +1,205 @@
+@import url("../player/render.css");
+@import url("./graphite.css");
+
+.rendered.graphite-widget, .live-space .rendered.graphite-widget {
+  --panel: var(--graphite-card);
+  --control: var(--graphite-bg);
+  --panel-inset: var(--graphite-bg);
+  --panel-hover: var(--graphite-hover);
+  --ink: var(--graphite-ink);
+  --muted: var(--graphite-muted);
+  --line: var(--graphite-edge);
+  --accent: var(--graphite-mint);
+  --on-accent: var(--graphite-bg);
+  --light: var(--graphite-active);
+  --selected-border: var(--accent);
+  --series-1: var(--accent);
+  --series-2: var(--graphite-history);
+  --series-3: var(--graphite-avatar-edge);
+  --series-4: var(--muted);
+  --series-5: var(--ink);
+  --series-6: var(--line);
+  box-sizing: border-box;
+  min-width: 0;
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(14px, 1.6vw, 25px);
+  font: 1rem/1.45 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.graphite-widget > :is(.widget,.gen-card) {margin:0;padding:0;border:0}
+.graphite-widget .profile-card > .widget-label {display:none}
+.graphite-widget .profile-header {padding-block:.3rem}
+.graphite-widget .profile-identity > .profile-bio {margin-top:.7rem;color:var(--muted)}
+.graphite-widget .chart-axis {stroke:var(--line)}
+.graphite-widget :is(.pie-chart,.period-schedule) {
+  --series-2:var(--graphite-apricot);
+  --series-3:var(--graphite-lilac);
+  --series-4:var(--graphite-sky);
+  --series-5:var(--graphite-rose);
+  --series-6:var(--graphite-lime);
+}
+.graphite-widget .stock-heading .widget-value, .graphite-widget .gen-list-item::marker {color:var(--accent)}
+.graphite-widget .gen-table :is(td,th) {padding:.55rem .65rem}
+.graphite-widget .gen-table th {color:var(--accent)}
+.graphite-widget > .gen-table-wrap .gen-table {margin:0}
+.graphite-widget > .gen-table-wrap :is(.gen-table,th), .graphite-widget .stock-plot {background:transparent}
+.graphite-widget > .gen-table-wrap .gen-table tbody tr:last-child > td {border-bottom:0}
+.graphite-widget .gen-badge {background:var(--accent);color:var(--on-accent);font-weight:620}
+.rendered.graphite-widget .segmented button[aria-pressed=true] {background:var(--accent);color:var(--on-accent)}
+.graphite-widget > .simulation-svg {max-height:none;border-radius:15px;overflow:hidden}
+.graphite-widget > .math-block {font-size:clamp(2rem,4vw,3rem)}
+.graphite-widget:has(> :is(.app-block,.gen-table-wrap)) {overflow:hidden}
+.graphite-widget > .app-block {border:0;border-radius:0}
+
+.graphite-widget:has(> :is(.image-gallery,.captured-image,.simulation-svg,.app-block,.gen-table-wrap)) {padding:0}
+.graphite-widget > .captured-image .image-frame {border:0;border-radius:15px 15px 0 0}
+.graphite-widget > .captured-image .image-preview-link:focus-visible {outline-offset:-4px}
+.graphite-widget > .captured-image figcaption {margin:0;padding:.7rem 1rem}
+:where(.graphite-widget) .gallery-mosaic {
+  display:grid;
+  grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));
+  aspect-ratio:1;
+  overflow:hidden;
+  border-radius:15px;
+}
+:where(.graphite-widget) .gallery-mosaic[data-count="1"] {grid-template:1fr/1fr;aspect-ratio:4/3}
+:where(.graphite-widget) .gallery-mosaic[data-count="2"] {grid-template-rows:1fr;aspect-ratio:2}
+:where(.graphite-widget) .gallery-mosaic[data-count="3"] .gallery-tile:last-child {grid-column:1/-1}
+:where(.graphite-widget) .gallery-tile {display:block;min-width:0;min-height:0}
+:where(.graphite-widget) .gallery-tile:focus-visible {outline-offset:-4px}
+:where(.graphite-widget) .gallery-mosaic img {display:block;width:100%;height:100%;min-height:0;object-fit:cover;background:var(--panel-inset)}
+.rendered.graphite-widget button.gallery-more {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  place-content:center;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  background:var(--panel-inset);
+  color:var(--ink);
+  text-align:center;
+  cursor:pointer;
+}
+:where(.graphite-widget) .gallery-previews {
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));
+  opacity:.18;
+  pointer-events:none;
+}
+:where(.graphite-widget) .gallery-previews[data-count="2"] {grid-template-rows:minmax(0,1fr)}
+:where(.graphite-widget) .gallery-previews[data-count="3"] img:last-child {grid-column:1/-1}
+:where(.graphite-widget) .gallery-previews img:not([src]) {visibility:hidden}
+:where(.graphite-widget) .gallery-more-label {position:relative;display:grid;gap:.35rem;font-size:.875rem}
+:where(.graphite-widget) .gallery-more-label strong {font-size:clamp(1.5rem,5vw,3rem);line-height:1}
+.rendered.graphite-widget button.gallery-more:focus-visible {outline-offset:-4px}
+:where(.graphite-widget) .gallery-dialog {
+  box-sizing:border-box;
+  width:min(64rem,calc(100% - 2rem));
+  max-height:calc(100dvh - 2rem);
+  padding:0;
+  overflow:auto;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  color:var(--ink);
+}
+:where(.graphite-widget) .gallery-dialog::backdrop {background:rgb(0 0 0 / .8)}
+:where(.graphite-widget) .gallery-dialog .gallery-dialog-header {
+  position:sticky;
+  top:0;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.5rem;
+  padding:.65rem 1rem;
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+}
+:where(.graphite-widget) .gallery-dialog-images {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  gap:1rem;
+  padding:1rem;
+}
+:where(.graphite-widget) .gallery-dialog-images figure {min-width:0;margin:0}
+:where(.graphite-widget) .gallery-dialog-images img {
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:contain;
+  background:var(--panel-inset);
+}
+:where(.graphite-widget) .gallery-dialog-images figcaption {margin-top:.4rem;color:var(--muted);font-size:.875rem}
+
+.rendered.graphite-widget > .gen-text {white-space:pre-line}
+:where(.graphite-widget) .gen-text > :is(.gen-h1,.gen-h2,.gen-h3) {margin:0 0 .25em;line-height:1.15;overflow-wrap:anywhere}
+:where(.graphite-widget) .gen-text > :is(.gen-h1,.gen-h2,.gen-h3):last-child {margin-bottom:0}
+:where(.graphite-widget) .gen-text > .gen-h1 {font-size:clamp(2rem,4vw,3.5rem)}
+:where(.graphite-widget) .gen-text > .gen-h2 {font-size:clamp(1.6rem,3vw,2.5rem)}
+:where(.graphite-widget) .gen-text > .gen-h3 {font-size:clamp(1.25rem,2vw,1.8rem)}
+:where(.graphite-widget) .gen-large-text {font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2}
+:where(.graphite-widget) .gen-small-text {font-size:.875rem}
+:where(.graphite-widget) .mermaid-preview {display:block;width:100%;height:clamp(16rem,42vh,30rem);border:0}
+:where(.graphite-widget) .comparison-title {font-size:clamp(1.35rem,2vw,1.8rem)}
+:where(.graphite-widget) .comparison-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+:where(.graphite-widget) .comparison-photo {display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0;margin:0;overflow-wrap:anywhere}
+:where(.graphite-widget) .comparison-date {display:block;margin-bottom:.35rem;font-size:clamp(1rem,1.75vw,1.35rem)}
+:where(.graphite-widget) .comparison-photo :is(img,.comparison-placeholder) {display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--panel-inset)}
+:where(.graphite-widget) .comparison-photo:first-child :is(img,.comparison-placeholder) {border-start-start-radius:12px;border-end-start-radius:12px}
+:where(.graphite-widget) .comparison-photo:last-child :is(img,.comparison-placeholder) {border-start-end-radius:12px;border-end-end-radius:12px}
+:where(.graphite-widget) .comparison-placeholder {display:grid;place-items:center;text-align:center}
+:where(.graphite-widget) .comparison-photo figcaption {margin-top:.4rem;padding-inline-end:.65rem;font-size:clamp(1rem,1.6vw,1.2rem)}
+:where(.graphite-widget) .period-schedule {--label-width:34%;color:var(--ink)}
+:where(.graphite-widget) .schedule-title {font-size:clamp(1.35rem,2vw,1.8rem)}
+:where(.graphite-widget) .schedule-axis {margin-inline-start:var(--label-width);display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--line);font-size:.9rem}
+:where(.graphite-widget) .schedule-rows {padding:0;margin:.25rem 0;list-style:none}
+:where(.graphite-widget) .schedule-row {display:grid;grid-template-columns:var(--label-width) 1fr;align-items:center;padding:.5rem 0}
+:where(.graphite-widget) .schedule-caption {padding-inline-end:.65rem;overflow-wrap:anywhere}
+:where(.graphite-widget) .schedule-caption strong, :where(.graphite-widget) .schedule-caption span {display:block}
+:where(.graphite-widget) .schedule-caption strong {font-size:clamp(1.05rem,2vw,1.45rem)}
+:where(.graphite-widget) .schedule-caption span {font-size:.92rem;color:var(--muted)}
+:where(.graphite-widget) .schedule-track {background:var(--panel-inset)}
+:where(.graphite-widget) .schedule-bar {height:1.2rem;background:var(--series-1);border-radius:.2rem}
+:where(.graphite-widget) .schedule-row:nth-child(6n+2) .schedule-bar {background:var(--series-2)}
+:where(.graphite-widget) .schedule-row:nth-child(6n+3) .schedule-bar {background:var(--series-3)}
+:where(.graphite-widget) .schedule-row:nth-child(6n+4) .schedule-bar {background:var(--series-4)}
+:where(.graphite-widget) .schedule-row:nth-child(6n+5) .schedule-bar {background:var(--series-5)}
+:where(.graphite-widget) .schedule-row:nth-child(6n) .schedule-bar {background:var(--series-6)}
+.graphite-widget:has(> .metric) {
+  display:grid;
+  grid-template-rows:minmax(0,1fr);
+  justify-items:stretch;
+  align-items:center;
+  width:min(100%,clamp(11rem,calc(8rem + 10.4vw),18rem));
+  aspect-ratio:1;
+  min-height:0;
+  margin-inline:auto;
+  overflow:clip;
+  container-type:inline-size;
+}
+:where(.graphite-widget) .metric {min-width:0;color:var(--ink);text-align:center;overflow-wrap:anywhere}
+:where(.graphite-widget) .metric p {margin:0}
+:where(.graphite-widget) .metric-label {font-size:clamp(1.1rem,2vw,1.5rem)}
+:where(.graphite-widget) .metric-reading {display:flex;align-items:baseline;justify-content:center;column-gap:clamp(.55rem,4cqi,.8rem);white-space:nowrap}
+:where(.graphite-widget) .metric-value {color:var(--accent);letter-spacing:-.055em;font-weight:700;font-size:clamp(2rem,36cqi,7.5rem);line-height:1.15;font-variant-numeric:tabular-nums}
+:where(.graphite-widget) .metric-unit {font-size:clamp(.875rem,9cqi,2rem)}
+:where(.graphite-widget) .metric-comparison {color:var(--muted);font-size:clamp(.9rem,7cqi,1.05rem);font-weight:400}
+:where(.graphite-widget) .timeline {color:var(--ink);overflow-wrap:anywhere}
+:where(.graphite-widget) .timeline-title {font-size:clamp(1.35rem,2vw,1.8rem);margin:.3rem 0 1.1rem}
+:where(.graphite-widget) .timeline-events {list-style:none;padding:0;margin:0}
+:where(.graphite-widget) .timeline-events li {position:relative;margin-left:.4rem;padding:0 0 1.1rem 1.45rem;border-left:2px solid var(--line)}
+:where(.graphite-widget) .timeline-events li:last-child {padding-bottom:0;border-color:transparent}
+:where(.graphite-widget) .timeline-events li::before {content:'';position:absolute;top:.35rem;left:-.4rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--muted)}
+:where(.graphite-widget) .timeline-events li[aria-current]::before {background:var(--accent);outline:3px solid var(--light)}
+:where(.graphite-widget) .timeline-date {display:flex;align-items:baseline;gap:.3rem;flex-wrap:wrap;font-size:1.05rem}
+:where(.graphite-widget) .timeline-label {display:block;font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.3}
+:where(.graphite-widget) .timeline-status {color:var(--accent);margin-inline-start:.35rem;background:var(--light);padding:0 .45rem;border-radius:.2rem;font-weight:650}

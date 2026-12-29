@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Rendu isolé</title>
+</head>
+<body>
+<script>
+  let worker;
+  let timeout;
+  let key;
+  let ticket = 0;
+  const forward = message => parent.postMessage({ ...message, key }, '*');
+
+  function stop(message) {
+    clearTimeout(timeout);
+    worker?.terminate();
+    worker = undefined;
+    if (message) forward({ type: 'error', message });
+  }
+
+  window.addEventListener('message', event => {
+    if (event.source !== parent || !event.data || typeof event.data !== 'object') return;
+    const { type, source, payload, key: incomingKey } = event.data;
+    if (type === 'setup' && !worker && typeof source === 'string') {
+      key = incomingKey;
+      try {
+        const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+        worker = new Worker(url);
+        URL.revokeObjectURL(url);
+      } catch {
+        stop('Le navigateur n’a pas pu démarrer le rendu isolé.');
+        return;
+      }
+      worker.addEventListener('message', ({ data }) => {
+        if (!data || !['tree', 'error', 'effect'].includes(data.type)) return;
+        if (data.type !== 'effect' && data.ticket === ticket) clearTimeout(timeout);
+        forward(data);
+      });
+      worker.addEventListener('error', () => stop('Le rendu isolé a été interrompu.'));
+      forward({ type: 'ready' });
+      return;
+    }
+    if (incomingKey !== key || !worker || !['load', 'action'].includes(type)) return;
+    clearTimeout(timeout);
+    timeout = setTimeout(() => stop('Le programme a dépassé le temps de calcul prévu.'), 2200);
+    worker.postMessage({ type, ...payload, ticket: ++ticket });
+  });
+  window.addEventListener('pagehide', () => stop());
+</script>
+</body>
+</html>

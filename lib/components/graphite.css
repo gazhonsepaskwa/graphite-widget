@@ -1,0 +1,18 @@
+:root {
+  --graphite-bg: #141414;
+  --graphite-card: #242424;
+  --graphite-edge: #454545;
+  --graphite-muted: #bcbcbc;
+  --graphite-ink: #f7f7f7;
+  --graphite-mint: #79ddbb;
+  /* Category hues rotated from mint at OKLCH L 0.827, C 0.107. */
+  --graphite-apricot: #f9b67d;
+  --graphite-lilac: #ddb3fa;
+  --graphite-sky: #75d4fd;
+  --graphite-rose: #fea9ca;
+  --graphite-lime: #cacd79;
+  --graphite-hover: #303030;
+  --graphite-avatar-edge: #676767;
+  --graphite-history: #d6d6d6;
+  --graphite-active: #32423c;
+}

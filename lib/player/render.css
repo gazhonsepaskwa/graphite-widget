@@ -1,0 +1,325 @@
+.rendered.graphite-widget {
+  --panel: #fff;
+  --panel-inset: #f1f3f8;
+  --panel-hover: #e7ebf4;
+  --control: #f7f8fb;
+  --ink: #222934;
+  --muted: #536075;
+  --line: #d3dae7;
+  --accent: #345391;
+  --on-accent: #fff;
+  --light: #e5ecfc;
+  --selected-border: #8ca0ce;
+  --positive: #146451;
+  --positive-fill: #e2f1e9;
+  --negative: #9e3f44;
+  --negative-fill: #fae7e8;
+  --warning: #8b511e;
+  --series-1: #345391;
+  --series-2: #a45b28;
+  --series-3: #237b79;
+  --series-4: #854fa3;
+  --series-5: #826924;
+  --series-6: #a3466e;
+  --map-water: #dce8f1;
+  --map-land: #eeeef2;
+  --map-borders: #8b9bb3;
+  --route-ink: #3558b3;
+  --route-outline: #fff;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.live-space .rendered.graphite-widget {
+  --panel: #242831;
+  --panel-inset: #1d2028;
+  --panel-hover: #353c4b;
+  --control: #2b303c;
+  --ink: #f0f2f7;
+  --muted: #adb6c5;
+  --line: #3a4150;
+  --accent: #bdccff;
+  --on-accent: #202b49;
+  --light: #323d5b;
+  --selected-border: #778abc;
+  --positive: #8ad9bd;
+  --positive-fill: #253d38;
+  --negative: #f4a7aa;
+  --negative-fill: #473039;
+  --warning: #ffcb92;
+  --series-1: #a6bcff;
+  --series-2: #ffbf8f;
+  --series-3: #85d9d4;
+  --series-4: #d9b4fc;
+  --series-5: #f0d47a;
+  --series-6: #f0a9ce;
+  --map-water: #27384a;
+  --map-land: #242b35;
+  --map-borders: #657185;
+  --route-ink: #a2b9ff;
+  --route-outline: #18203a;
+}
+
+.rendered.graphite-widget :where(a, summary) { color: var(--accent); text-underline-offset: .17em; }
+.rendered.graphite-widget :is(button, select) {
+  min-height: 2.25rem;
+  padding: .36rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--control);
+  color: var(--ink);
+}
+.rendered.graphite-widget button:not(:disabled):hover, .rendered.graphite-widget select:hover {
+  background: var(--panel-hover);
+  border-color: var(--selected-border);
+}
+.rendered.graphite-widget :where(button, select, input, textarea, a, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.rendered.graphite-widget button.strong-button { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 650; }
+.rendered.graphite-widget button.strong-button:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 84%, var(--panel-hover)); border-color: var(--accent); }
+.rendered.graphite-widget .muted:empty { display: none; }
+
+.rendered.graphite-widget h2, .rendered.graphite-widget h3, .rendered.graphite-widget h4 { margin: .25rem 0 .45rem; line-height: 1.2; scroll-margin-top: 4.2rem; }
+:where(.graphite-widget) .gen-title { font-family: inherit; font-weight: 660; }
+:where(.graphite-widget) .gen-title[data-size="lg"] { font-size: clamp(1.35rem, 2.7vw, 2.2rem); letter-spacing: -.025em; }
+:where(.graphite-widget) .gen-title[data-size="xl"] { font-size: clamp(1.45rem, 3.2vw, 2.9rem); letter-spacing: -.045em; }
+:where(.graphite-widget) .gen-title[data-size="2xl"] { font-size: clamp(2.15rem, 5vw, 4.2rem); letter-spacing: -.05em; }
+:where(.graphite-widget) .gen-title:not([data-size]), :where(.graphite-widget) .gen-title[data-size="sm"] { font-size: 1.1rem; }
+:where(.graphite-widget) .gen-box, :where(.graphite-widget) .gen-col { display: flex; flex-direction: column; min-width: 0; gap: .65rem; }
+:where(.graphite-widget) .gen-box.horizontal, :where(.graphite-widget) .gen-row { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .55rem; }
+:where(.graphite-widget) .gen-card { display: flex; flex-direction: column; min-width: 0; gap: .6rem; background: var(--panel); border: 1px solid var(--line);
+  border-radius: .9rem; padding: clamp(.85rem, 2vw, 1.2rem); }
+:where(.graphite-widget) .gen-grid, :where(.graphite-widget) .gen-flow { display: grid; gap: .65rem; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); }
+:where(.graphite-widget) .gen-grid-item { min-width: 0; }
+:where(.graphite-widget) .gen-flow-item { display: grid; align-content: start; gap: .3rem; min-width: 0; overflow-wrap: anywhere; }
+:where(.graphite-widget) .gen-stack { display: grid; min-width: 0; }
+:where(.graphite-widget) .gen-stack > * { grid-area: 1 / 1; min-width: 0; }
+:where(.graphite-widget) .gen-stack-item { z-index: 1; }
+:where(.graphite-widget) .gen-list { margin: .35rem 0; padding-inline-start: 1.65rem; }
+:where(.graphite-widget) .gen-list-item { padding: .3rem .1rem; }
+:where(.graphite-widget) .gen-list.connected > li:not(:last-child) { position: relative; }
+:where(.graphite-widget) .gen-list.connected > li:not(:last-child)::after {
+  content: ''; position: absolute; inset-block: 1.05rem -.55rem; inset-inline-start: -.75rem; border-inline-start: 1px solid var(--line);
+}
+:where(.graphite-widget) .gen-table-wrap { max-width: 100%; overflow-x: auto; }
+:where(.graphite-widget) .gen-table { background: var(--control); }
+:where(.graphite-widget) .gen-table th { background: var(--light); }
+:where(.graphite-widget) .gen-table th, :where(.graphite-widget) .gen-table td { min-width: 5rem; }
+:where(.graphite-widget) .gen-form { display: grid; gap: .5rem; padding: .7rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--panel-inset); }
+:where(.graphite-widget) .gen-form .gen-label { font-weight: 650; }
+:where(.graphite-widget) .generated-input-block { display: block; width: 100%; }
+:where(.graphite-widget) .gen-radio-group.vertical { flex-direction: column; }
+:where(.graphite-widget) .gen-badge[data-tone='danger'] { background: var(--negative-fill); color: var(--negative); }
+:where(.graphite-widget) .gen-badge[data-tone='success'] { background: var(--positive-fill); color: var(--positive); }
+:where(.graphite-widget) .gen-reveal-target .gen-reveal { opacity: 0; pointer-events: none; }
+:where(.graphite-widget) .gen-reveal-target:is(:hover, :focus-within) .gen-reveal { opacity: 1; pointer-events: auto; }
+@media (hover: none) { :where(.graphite-widget) .gen-reveal-target .gen-reveal { opacity: 1; pointer-events: auto; } }
+:where(.graphite-widget) .gen-caption, :where(.graphite-widget) .muted, :where(.graphite-widget) .runtime-note { font-size: .84rem; color: var(--muted); }
+:where(.graphite-widget) .gen-label { color: var(--muted); font-size: .82rem; font-weight: 650; }
+:where(.graphite-widget) .gen-badge { background: var(--light); color: var(--accent); border-radius: 9px; display: inline-flex; align-self: flex-start; font-size: .78rem; padding: .12rem .45rem; }
+:where(.graphite-widget) .gen-divider { width: 100%; height: 1px; border: 0; background: var(--line); margin: .4rem 0; }
+:where(.graphite-widget) .gen-spacer { min-height: .4rem; flex: 1; }
+:where(.graphite-widget) .generated-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; margin-inline: .12rem; }
+:where(.graphite-widget) .generated-math { color: var(--accent); }
+:where(.graphite-widget) .math-block {
+  display: block; min-width: 0; max-width: 100%; align-self: stretch;
+  overflow-x: auto; padding: .8rem .35rem; text-align: center; font-size: 1.12em;
+}
+:where(.graphite-widget) .math-block > .katex { display: block; min-width: max-content; }
+:where(.graphite-widget) .generated-input { max-width: 100%; color: var(--ink); accent-color: var(--accent); }
+:where(.graphite-widget) input[type=range].generated-input { min-width: min(13rem, 100%); }
+:where(.graphite-widget) input.generated-input:not([type=range]), :where(.graphite-widget) textarea.generated-input { padding: .48rem .6rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--control); }
+:where(.graphite-widget) textarea.generated-input { width: 100%; }
+:where(.graphite-widget) .segmented, :where(.graphite-widget) .gen-radio-group, :where(.graphite-widget) .widget-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.rendered.graphite-widget button[aria-pressed=true]:is(.segmented button, .quiz-option, .flashcard-actions button) { color: var(--accent); background: var(--light); border-color: var(--selected-border); }
+:where(.graphite-widget) .generated-check { display: inline-flex; align-items: center; gap: .28rem; font-size: .91rem; }
+:where(.graphite-widget) .generated-check input { accent-color: var(--accent); }
+:where(.graphite-widget) .gen-button, :where(.graphite-widget) .gen-pressable { gap: .3rem; }
+:where(.graphite-widget) .gen-pressable { flex-direction: column; align-items: center; }
+:where(.graphite-widget) .gen-row.led-row { display: grid; grid-template-columns: repeat(var(--cells, 12), minmax(0, 1fr)); gap: .25rem; }
+:where(.graphite-widget) .led-cell { min-width: 0; padding: 0; aspect-ratio: 1; border-radius: .2rem; }
+:where(.graphite-widget) .gen-grid.dense { gap: .25rem; }
+:where(.graphite-widget) .gen-grid.dense .gen-pressable { padding: 0; width: 100%; min-height: 1.35rem; border-radius: .2rem; }
+:where(.graphite-widget) .generated-popover { background: var(--control); border: 1px solid var(--line); border-radius: .4rem; padding: .45rem .6rem; }
+.rendered.graphite-widget summary { cursor: pointer; color: var(--accent); }
+:where(.graphite-widget) .popover-body { padding: .5rem .3rem; }
+:where(.graphite-widget) .gen-carousel { display: flex; gap: .75rem; overflow-x: auto; padding: .2rem .15rem .65rem; scroll-snap-type: x proximity; }
+:where(.graphite-widget) .gen-carousel-item { min-width: min(100%, 12rem); flex: 0 0 min(78%, 17rem); scroll-snap-align: start; }
+:where(.graphite-widget) .gen-carousel-widget .gen-carousel-item { min-width: 0; border: 1px solid var(--line); border-radius: .75rem; }
+:where(.graphite-widget) .gen-carousel-widget .widget-actions { justify-content: flex-end; }
+:where(.graphite-widget) .simulation-svg { display: block; max-width: 100%; max-height: 24rem; width: 100%; }
+:where(.graphite-widget) .widget { min-width: 0; margin: .15rem 0 .5rem; padding: clamp(1rem, 2.4vw, 1.5rem);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; }
+.rendered.graphite-widget .widget-label { margin: 0 0 .8rem; font-size: .92rem; font-weight: 670; }
+:where(.graphite-widget) .widget p { margin-block: .2rem; }
+:where(.graphite-widget) .widget .gen-card { background: var(--panel-inset); }
+:where(.graphite-widget) .widget .data-table { font-size: .86rem; }
+:where(.graphite-widget) .widget > .data-table { display: block; overflow-x: auto; }
+:where(.graphite-widget) .native-link { color: var(--accent); text-underline-offset: .15em; overflow-wrap: anywhere; }
+:where(.graphite-widget) .native-citation { width: fit-content; max-width: 100%; margin: .25rem 0; font-size: .85rem; }
+:where(.graphite-widget) .native-citation > summary { padding: .18rem .45rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--control); }
+:where(.graphite-widget) .native-source { display: grid; gap: .25rem; padding: .45rem .55rem; overflow-wrap: anywhere; }
+:where(.graphite-widget) .native-source p { margin: 0; }
+:where(.graphite-widget) .native-entity { display: inline-block; max-width: 100%; vertical-align: middle; }
+:where(.graphite-widget) .native-entity button.entity-trigger { min-height: 1.8rem; padding: .15rem .4rem; font-size: .85rem; text-align: left; }
+:where(.graphite-widget) .entity-details { display: grid; gap: .2rem; padding: .45rem .5rem; border-left: 2px solid var(--accent); font: .85rem/1.35 system-ui, sans-serif; }
+:where(.graphite-widget) .entity-details[hidden] { display: none; }
+:where(.graphite-widget) .native-file { display: inline-block; margin-inline-end: .45rem; font: .85rem var(--mono, monospace); overflow-wrap: anywhere; }
+:where(.graphite-widget) .widget-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem; }
+:where(.graphite-widget) .widget-value { font-size: clamp(1.45rem, 3.2vw, 2.45rem); font-weight: 670; line-height: 1.15; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+:where(.graphite-widget) .widget-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: .65rem 1rem; margin: .85rem 0 .2rem; }
+:where(.graphite-widget) .widget-facts > div { min-width: 0; border-top: 1px solid var(--line); padding-top: .35rem; }
+:where(.graphite-widget) .widget-facts dt { font-size: .78rem; color: var(--muted); }
+:where(.graphite-widget) .widget-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+:where(.graphite-widget) .flight-endpoints { display: grid; grid-template-columns: minmax(0, 1fr) minmax(2.9rem, .45fr) minmax(0, 1fr); align-items: center; gap: .55rem; margin: .9rem 0; padding: .8rem; background: var(--panel-inset); border-radius: .75rem; }
+:where(.graphite-widget) .flight-airport { display: grid; align-content: start; gap: .22rem; overflow-wrap: anywhere; }
+:where(.graphite-widget) .flight-airport:last-child { text-align: right; }
+:where(.graphite-widget) .flight-progress { text-align: center; color: var(--muted); font-size: .78rem; }
+:where(.graphite-widget) .flight-progress::before { content: ''; display: block; border-top: 1px dashed var(--selected-border); margin-bottom: .28rem; }
+:where(.graphite-widget) .flight-progress progress { display: block; width: 100%; accent-color: var(--accent); }
+:where(.graphite-widget) .stock-heading { display: grid; gap: .25rem; }
+:where(.graphite-widget) .stock-heading p { margin: 0; }
+:where(.graphite-widget) .stock-ranges { margin: .75rem 0; }
+:where(.graphite-widget) .stock-ranges button { min-height: 2rem; min-width: 2.3rem; padding: .25rem .55rem; font-size: .82rem; font-variant-numeric: tabular-nums; }
+:where(.graphite-widget) .stock-plot { background: var(--panel-inset); border-radius: .75rem; padding: clamp(.25rem, 1vw, .65rem); margin-bottom: .65rem; }
+:where(.graphite-widget) captured-audio, :where(.graphite-widget) captured-video { display: grid; justify-items: start; gap: .45rem; min-width: 0; margin-top: .35rem; }
+:where(.graphite-widget) .captured-audio-player, :where(.graphite-widget) .captured-video-player { width: min(100%, 36rem); }
+:where(.graphite-widget) .captured-video-player { max-height: 65vh; }
+:where(.graphite-widget) .audio-status { margin: 0; }
+:where(.graphite-widget) .audio-status:empty { display: none; }
+:where(.graphite-widget) captured-clock { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; }
+:where(.graphite-widget) .clock-dial { width: 5.75rem; flex: 0 0 auto; }
+:where(.graphite-widget) .clock-dial circle { fill: var(--control); stroke: var(--line); stroke-width: 1.5; }
+:where(.graphite-widget) .clock-dial line { stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; }
+:where(.graphite-widget) .clock-dial .clock-hand-0 { stroke: var(--ink); stroke-width: 3; }
+:where(.graphite-widget) .clock-dial .clock-hand-1 { stroke: var(--ink); stroke-width: 2; }
+:where(.graphite-widget) .clock-dial .clock-hand-2 { stroke: var(--accent); stroke-width: 1; }
+:where(.graphite-widget) .clock-dial .clock-middle { fill: var(--accent); stroke: none; }
+:where(.graphite-widget) .clock-info { display: grid; }
+:where(.graphite-widget) .clock-info time { font-variant-numeric: tabular-nums; }
+:where(.graphite-widget) .flashcard-stage { display: grid; justify-items: center; gap: .8rem; }
+:where(.graphite-widget) .widget button.flashcard-face {
+  display: grid; justify-items: center; align-content: center; gap: .55rem;
+  width: min(100%, 32rem); min-height: clamp(9rem, 24vw, 13rem);
+  padding: clamp(.85rem, 3vw, 1.55rem); border-radius: .95rem;
+  background: var(--panel-inset); border-color: var(--selected-border);
+  text-align: center; white-space: normal; font-size: clamp(1.05rem, 2.3vw, 1.25rem); font-weight: 630;
+}
+:where(.graphite-widget) .widget button.flashcard-face:hover { background: var(--panel-hover); }
+:where(.graphite-widget) .flashcard-actions { justify-content: center; }
+:where(.graphite-widget) .flashcard-count { font-variant-numeric: tabular-nums; }
+:where(.graphite-widget) .places-metadata { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .55rem; margin-bottom: .35rem; }
+:where(.graphite-widget) .reservation-times, :where(.graphite-widget) .reservation-dates { margin: .35rem 0; }
+:where(.graphite-widget) .reservation-details { display: grid; gap: .35rem; margin: .45rem 0; }
+:where(.graphite-widget) .reservation-details a { padding-inline-end: .55rem; }
+:where(.graphite-widget) .pronunciation-content {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .75rem 1rem; padding: .9rem; background: var(--panel-inset); border-radius: .75rem;
+}
+:where(.graphite-widget) .pronunciation-phrase { display: grid; gap: .45rem; min-width: 0; }
+:where(.graphite-widget) .pronunciation-phrase .widget-value { font-size: clamp(1.2rem, 2.5vw, 1.65rem); }
+:where(.graphite-widget) .pronunciation-hint { color: var(--muted); }
+:where(.graphite-widget) .pronunciation-hint:empty { display: none; }
+:where(.graphite-widget) .pronunciation-content button { flex-shrink: 0; max-width: 100%; }
+:where(.graphite-widget) .pronunciation-play { vertical-align: middle; margin-inline-end: .38rem; }
+:where(.graphite-widget) .profile-header {
+  display: grid;
+  grid-template-columns: minmax(3.75rem, min(27%, 8rem)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.85rem, 2.4vw, 1.65rem);
+}
+:where(.graphite-widget) .profile-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--light);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+:where(.graphite-widget) .profile-initials { color: var(--accent); font-size: clamp(1.15rem, 2.8vw, 2rem); font-weight: 650; }
+:where(.graphite-widget) .profile-portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+:where(.graphite-widget) .profile-bio { margin-top: .65rem; }
+:where(.graphite-widget) .profile-identity .widget-value { display: block; font-size: clamp(1.45rem, 3.2vw, 2.75rem); }
+:where(.graphite-widget) .profile-role { color: var(--accent); font-weight: 600; }
+:where(.graphite-widget) .profile-role:empty, :where(.graphite-widget) .profile-card > :is(.widget-facts,.widget-actions):empty { display: none; }
+:where(.graphite-widget) .chart { display: block; width: 100%; height: auto; }
+:where(.graphite-widget) .chart-grid { stroke: var(--line); stroke-width: 1; }
+:where(.graphite-widget) .chart-axis { stroke: var(--selected-border); stroke-width: 1.3; }
+:where(.graphite-widget) .axis-label { fill: var(--muted); font: 12px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+:where(.graphite-widget) .pie-label { fill: var(--ink); font-size: 16px; font-weight: 550; }
+:where(.graphite-widget) .chart-legend { display: flex; flex-wrap: wrap; gap: .55rem 1rem; font-size: .82rem; color: var(--muted); }
+:where(.graphite-widget) .legend-dot { display: inline-block; height: .55rem; width: .55rem; border-radius: 50%; margin-right: .25rem; }
+:where(.graphite-widget) .chart-series { stroke-linecap: round; stroke-linejoin: round; }
+:where(.graphite-widget) .chart-sector { stroke: var(--panel); }
+:where(.graphite-widget) .source-details { max-width: 100%; overflow-x: auto; margin-top: .55rem; font-size: .83rem; }
+:where(.graphite-widget) .data-table { width: 100%; border-collapse: collapse; margin-top: .45rem; text-align: left; }
+:where(.graphite-widget) .data-table td, :where(.graphite-widget) .data-table th { padding: .24rem .35rem; border-bottom: 1px solid var(--line); }
+:where(.graphite-widget) .graph-control { display: flex; align-items: center; gap: .55rem; margin-top: .65rem; font-size: .84rem; }
+:where(.graphite-widget) .graph-control input { accent-color: var(--accent); }
+:where(.graphite-widget) .diagram-box { fill: var(--panel-inset); stroke: var(--line); }
+:where(.graphite-widget) .diagram-link { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+:where(.graphite-widget) .diagram-arrow { fill: var(--accent); }
+:where(.graphite-widget) captured-map { display: block; min-width: 0; }
+:where(.graphite-widget) .map-viewport {
+  position: relative; overflow: hidden; width: 100%; height: clamp(18rem, 50vh, 30rem);
+  background: var(--map-water); border: 1px solid var(--line); border-radius: .8rem;
+}
+:where(.graphite-widget) .map-viewport .maplibregl-ctrl-group button {
+  min-height: 0; padding: 0; border-radius: 0; border: 0;
+}
+:where(.graphite-widget) .map-viewport .maplibregl-ctrl-group {
+  overflow: hidden; background: var(--control); border: 1px solid var(--line); border-radius: .55rem;
+}
+:where(.graphite-widget) .map-viewport .maplibregl-ctrl-group button + button { border-top-color: var(--line); }
+:where(.graphite-widget) .live-space .map-viewport .maplibregl-ctrl-icon { filter: invert(1); }
+:where(.graphite-widget) .map-viewport :is(.maplibregl-ctrl-scale, .maplibregl-ctrl-attrib) { color: var(--ink); background: var(--control); }
+:where(.graphite-widget) .map-viewport .maplibregl-ctrl-attrib a { color: var(--ink); }
+:where(.graphite-widget) .map-viewport .maplibregl-ctrl-attrib-button {
+  min-height: 0; padding: 0; border: 0;
+}
+:where(.graphite-widget) .map-viewport button.map-pin {
+  display: grid; place-items: center; min-height: 0; padding: 0; width: 2rem; height: 2rem;
+  border: 2px solid var(--route-outline); border-radius: 50%; background: var(--route-ink); color: var(--on-accent);
+  font: 700 .88rem/1 system-ui, sans-serif; box-shadow: 0 1px 5px #10162470;
+}
+:where(.graphite-widget) .map-viewport button.map-pin[aria-pressed=true], :where(.graphite-widget) .map-viewport button.map-pin:hover:not(:disabled) {
+  z-index: 1; background: var(--route-ink); box-shadow: 0 0 0 3px var(--selected-border);
+}
+:where(.graphite-widget) .map-toolbar, :where(.graphite-widget) .map-places { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .55rem; }
+:where(.graphite-widget) captured-map :is(.map-toolbar, .map-places) button { min-height: 2rem; font-size: .84rem; }
+:where(.graphite-widget) captured-map :is(.map-toolbar, .map-places) button[aria-pressed=true] {
+  background: var(--light); color: var(--accent); border-color: var(--selected-border);
+}
+:where(.graphite-widget) .map-place { overflow-wrap: anywhere; padding-top: .55rem; font-size: .87rem; }
+:where(.graphite-widget) .map-place p { margin: .2rem 0 0; }
+:where(.graphite-widget) .map-route-info { margin: .2rem 0 .65rem; }
+:where(.graphite-widget) .map-route-info strong { font-size: 1.15rem; }
+:where(.graphite-widget) .map-route-info p { margin: .15rem 0 0; }
+:where(.graphite-widget) .map-route-steps ol { margin: .4rem 0 0; padding-left: 1.6rem; }
+:where(.graphite-widget) .map-route-steps li { padding-block: .2rem; }
+:where(.graphite-widget) .map-status { margin-top: .35rem; }
+:where(.graphite-widget) .map-status:empty { display: none; }
+:where(.graphite-widget) .captured-image { margin: 0; }
+:where(.graphite-widget) .image-frame { height: auto; aspect-ratio: 4/3; background: var(--panel-inset); border: 1px solid var(--line); border-radius: .75rem; display: grid; place-items: center; overflow: hidden; }
+:where(.graphite-widget) .image-frame img { width: 100%; height: 100%; object-fit: cover; }
+:where(.graphite-widget) .image-preview-link { display: block; width: 100%; height: 100%; }
+:where(.graphite-widget) .captured-image figcaption { font-size: .77rem; color: var(--muted); margin: .25rem 0; overflow-wrap: anywhere; }
+:where(.graphite-widget) .question { font-weight: 650; margin: .35rem 0 .55rem; }
+:where(.graphite-widget) .quiz-options { display: grid; gap: .3rem; margin-bottom: .65rem; }
+:where(.graphite-widget) .quiz-option { justify-content: flex-start; }
+:where(.graphite-widget) .quiz-option[data-result=correct] { background: var(--positive-fill); color: var(--positive); }
+:where(.graphite-widget) .quiz-option[data-result=incorrect] { background: var(--negative-fill); color: var(--negative); }
+:where(.graphite-widget) .widget .widget-actions + p { margin-top: .45rem; }
+:where(.graphite-widget) .app-block { display: block; width: 100%; height: 27rem; border: 0; border-radius: .75rem; background: var(--panel-inset); }
+@media (max-width: 800px) {
+  :where(.graphite-widget) .gen-grid:not(.dense) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 470px) {
+  :where(.graphite-widget) .gen-grid:not(.dense) { grid-template-columns: minmax(0, 1fr); }
+  :where(.graphite-widget) .gen-flow { grid-template-columns: minmax(0, 1fr); }
+  :where(.graphite-widget) .gen-flow-item { grid-column: 1 !important; grid-row: auto !important; }
+}
