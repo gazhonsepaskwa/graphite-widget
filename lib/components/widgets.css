@@ -35,6 +35,11 @@
 .graphite-widget .profile-header {padding-block:.3rem}
 .graphite-widget .profile-identity > .profile-bio {margin-top:.7rem;color:var(--muted)}
 .graphite-widget .chart-axis {stroke:var(--line)}
+.rendered.graphite-widget:has(> .line-chart) {height:100%;padding-block:clamp(.25rem,1vw,.75rem)}
+:where(.graphite-widget) .line-chart {display:flex;flex-direction:column;gap:.25rem;height:100%}
+.rendered.graphite-widget .line-chart > .widget-label {margin:0}
+:where(.graphite-widget) .line-chart-plot {position:relative;flex:1 1 auto;min-height:2.75rem;aspect-ratio:640/270}
+:where(.graphite-widget) .line-chart-plot > .chart {position:absolute;inset:0;width:100%;height:100%}
 .graphite-widget :is(.pie-chart,.period-schedule) {
   --series-2:var(--graphite-apricot);
   --series-3:var(--graphite-lilac);
