@@ -129,6 +129,8 @@
 .graphite-widget .gen-badge {background:var(--accent);color:var(--on-accent);font-weight:620}
 .rendered.graphite-widget .segmented button[aria-pressed=true] {background:var(--accent);color:var(--on-accent)}
 .graphite-widget > .simulation-svg {max-height:none;border-radius:15px;overflow:hidden}
+.rendered.graphite-widget.vector-widget {height:100%;overflow:clip}
+.vector-widget > .simulation-svg {height:100%}
 .graphite-widget > .math-block {font-size:clamp(2rem,4vw,3rem)}
 .graphite-widget:has(> :is(.app-block,.widget-scroll-frame,.gen-table-wrap)) {overflow:hidden}
 .graphite-widget > .app-block {border:0;border-radius:0}
