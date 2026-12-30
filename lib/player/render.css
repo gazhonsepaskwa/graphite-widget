@@ -250,6 +250,8 @@
 :where(.graphite-widget) .chart-grid { stroke: var(--line); stroke-width: 1; }
 :where(.graphite-widget) .chart-axis { stroke: var(--selected-border); stroke-width: 1.3; }
 :where(.graphite-widget) .axis-label { fill: var(--muted); font: 12px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+:where(.graphite-widget) .chart-zero { stroke: var(--muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+:where(.graphite-widget) .chart-zero-label { fill: var(--ink); font-weight: 650; }
 :where(.graphite-widget) .pie-label { fill: var(--ink); font-size: 16px; font-weight: 550; }
 :where(.graphite-widget) .chart-legend { display: flex; flex-wrap: wrap; gap: .55rem 1rem; font-size: .82rem; color: var(--muted); }
 :where(.graphite-widget) .legend-dot { display: inline-block; height: .55rem; width: .55rem; border-radius: 50%; margin-right: .25rem; }
