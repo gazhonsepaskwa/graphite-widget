@@ -69,6 +69,79 @@
   :where(.graphite-widget) .responsive-place {gap:.2em .45em;padding-block:.2rem}
   :where(.graphite-widget) .responsive-place > .gen-badge {padding-block:.08em}
 }
+.rendered.graphite-widget:has(> .responsive-reservation) {
+  container:reservation / size;
+  contain-intrinsic-block-size:9rem;
+  height:100%;
+  padding:0;
+  overflow:clip;
+}
+:where(.graphite-widget) .responsive-reservation {
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  height:100%;
+  gap:clamp(.15rem,2cqh,.65rem);
+  padding:clamp(.2rem,4cqh,1rem) clamp(.2rem,2cqw,1rem);
+}
+:where(.graphite-widget) .reservation-heading {
+  display:flex;
+  flex:none;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:center;
+  gap:.15rem .65rem;
+  text-align:center;
+  line-height:1.2;
+}
+:where(.graphite-widget) .reservation-heading:empty {display:none}
+:where(.graphite-widget) .reservation-name {font-size:clamp(1rem,min(6cqw,13cqh),1.85rem)}
+:where(.graphite-widget) .reservation-day {color:var(--muted);font-size:clamp(.8rem,min(4cqw,9cqh),1rem)}
+:where(.graphite-widget) .responsive-reservation > .reservation-scroll-frame {height:auto;min-height:0}
+:where(.graphite-widget) .responsive-reservation .reservation-times {
+  justify-content:center;
+  align-items:start;
+  gap:clamp(.2rem,3cqh,.4rem);
+  margin:0;
+  padding:.2rem;
+}
+.rendered.graphite-widget .responsive-reservation .reservation-times button {
+  box-sizing:border-box;
+  min-inline-size:min(100%,clamp(3.2rem,21cqw,4rem));
+  max-inline-size:min(100%,24rem);
+  min-height:clamp(1.55rem,17cqh,2.25rem);
+  padding:.22em .55em;
+  font-size:clamp(.75rem,min(5cqw,8cqh),1rem);
+  line-height:1.2;
+}
+:where(.graphite-widget) .responsive-reservation button:focus-visible {outline-offset:-3px}
+:where(.graphite-widget) .responsive-reservation :is(.reservation-name,.reservation-day,button > span) {
+  display:-webkit-box;
+  max-width:100%;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+}
+@container reservation (height >= 21rem) {
+  :where(.graphite-widget) .reservation-heading .reservation-name {-webkit-line-clamp:4}
+}
+@container reservation (height < 20rem) and (width < 18rem) {
+  :where(.graphite-widget) .responsive-reservation .reservation-times {gap:.22rem}
+  .rendered.graphite-widget .responsive-reservation .reservation-times button {min-height:1.7rem}
+}
+@container reservation (height < 10rem) {
+  :where(.graphite-widget) .responsive-reservation {gap:.22rem;padding-block:.25rem}
+  :where(.graphite-widget) .responsive-reservation .reservation-times {gap:.22rem}
+  .rendered.graphite-widget .responsive-reservation .reservation-times button {
+    min-inline-size:min(100%,clamp(3.2rem,21cqw,3.8rem));
+    min-height:clamp(1.55rem,16cqh,2.25rem);
+  }
+}
+@container reservation (height < 7rem) {
+  :where(.graphite-widget) .reservation-heading :is(.reservation-name,.reservation-day) {-webkit-line-clamp:1}
+}
 .rendered.graphite-widget:has(> .responsive-profile) {
   container:profile / size;
   contain-intrinsic-block-size:15rem;
