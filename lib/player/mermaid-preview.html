@@ -1,19 +1,51 @@
 <!doctype html>
 <html lang="fr">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WIkWTuqW/aW5gSjsjY0/K9l2/PxmXNEyR56aTjutea8=' blob:; style-src 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aperçu Mermaid</title>
-<link rel="stylesheet" href="../components/graphite.css">
 <style>
-  body{margin:0;font:1rem/1.5 system-ui;background:var(--graphite-card);color:var(--graphite-ink)}
-  img{display:block;width:100%;height:auto}
-  p{margin:.5rem}
+  :root{color-scheme:dark}
+  body{display:grid;place-items:center;min-height:100vh;margin:0;font:1rem/1.5 system-ui;background:var(--graphite-card,#242424);color:var(--graphite-ink,#f7f7f7)}
+  #diagram{box-sizing:border-box;width:100%;height:100vh;padding:.5rem}
+  #diagram:empty{display:none}
+  img{display:block;width:100%;height:100%;object-fit:contain}
+  p{margin:.5rem;text-align:center;overflow-wrap:anywhere}
+  .render-error{color:var(--graphite-negative,#f4a7aa)}
 </style>
 <body>
 <p role="status">Rendu du diagramme…</p>
 <div id="diagram"></div>
-<script src="mermaid.min.js"></script>
-<script src="mermaid-preview.js"></script>
+<!-- The CSP hash pins the inline bootstrap below. -->
+<script>
+  const loadingStatus = document.querySelector('[role=status]');
+
+  function showMermaidRenderError() {
+    loadingStatus.textContent = 'Erreur de rendu du schéma';
+    loadingStatus.classList.add('render-error');
+  }
+
+  function loadMermaid(event) {
+    if (event.source !== parent || !event.data) return;
+    const { type, stylesheet, script } = event.data;
+    if (type === 'mermaid-unavailable') {
+      showMermaidRenderError();
+      return;
+    }
+    if (type !== 'mermaid-assets' || typeof stylesheet !== 'string' || typeof script !== 'string') return;
+    removeEventListener('message', loadMermaid);
+    const style = document.createElement('style');
+    style.textContent = stylesheet;
+    document.head.append(style);
+
+    const url = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
+    const engine = document.createElement('script');
+    engine.src = url;
+    engine.onload = () => URL.revokeObjectURL(url);
+    engine.onerror = () => { URL.revokeObjectURL(url); showMermaidRenderError(); };
+    document.head.append(engine);
+  }
+  addEventListener('message', loadMermaid);
+</script>
 </body>
 </html>

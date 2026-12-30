@@ -153,7 +153,9 @@
 :where(.graphite-widget) .gen-text > .gen-h3 {font-size:clamp(1.25rem,2vw,1.8rem)}
 :where(.graphite-widget) .gen-large-text {font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2}
 :where(.graphite-widget) .gen-small-text {font-size:.875rem}
-:where(.graphite-widget) .mermaid-preview {display:block;width:100%;height:clamp(16rem,42vh,30rem);border:0}
+.rendered.graphite-widget:has(> :is(.mermaid-preview,.stage-diagram)) {display:flex;flex-direction:column;height:100%}
+:where(.graphite-widget) > :is(.mermaid-preview,.stage-diagram) {display:block;flex:1 1 auto;width:100%;min-height:0}
+:where(.graphite-widget) > .mermaid-preview {height:clamp(16rem,42vh,30rem);border:0}
 :where(.graphite-widget) .comparison-title {font-size:clamp(1.35rem,2vw,1.8rem)}
 :where(.graphite-widget) .comparison-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 :where(.graphite-widget) .comparison-photo {display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0;margin:0;overflow-wrap:anywhere}
