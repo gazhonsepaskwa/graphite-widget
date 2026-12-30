@@ -176,21 +176,24 @@
 :where(.graphite-widget) .schedule-row:nth-child(6n) .schedule-bar {background:var(--series-6)}
 .graphite-widget:has(> .metric) {
   display:grid;
-  grid-template-rows:minmax(0,1fr);
   justify-items:stretch;
   align-items:center;
   width:min(100%,clamp(11rem,calc(8rem + 10.4vw),18rem));
   aspect-ratio:1;
-  min-height:0;
   margin-inline:auto;
-  overflow:clip;
   container-type:inline-size;
 }
 :where(.graphite-widget) .metric {min-width:0;color:var(--ink);text-align:center;overflow-wrap:anywhere}
 :where(.graphite-widget) .metric p {margin:0}
 :where(.graphite-widget) .metric-label {font-size:clamp(1.1rem,2vw,1.5rem)}
-:where(.graphite-widget) .metric-reading {display:flex;align-items:baseline;justify-content:center;column-gap:clamp(.55rem,4cqi,.8rem);white-space:nowrap}
-:where(.graphite-widget) .metric-value {color:var(--accent);letter-spacing:-.055em;font-weight:700;font-size:clamp(2rem,36cqi,7.5rem);line-height:1.15;font-variant-numeric:tabular-nums}
+:where(.graphite-widget) .metric-reading {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.2rem clamp(.55rem,4cqi,.8rem)}
+:where(.graphite-widget) .metric-value {
+  color:var(--accent);
+  font-weight:700;
+  font-size:clamp(1rem,min(36cqi,calc(150cqi / var(--metric-value-length))),7.5rem);
+  line-height:1.15;
+  font-variant-numeric:tabular-nums;
+}
 :where(.graphite-widget) .metric-unit {font-size:clamp(.875rem,9cqi,2rem)}
 :where(.graphite-widget) .metric-comparison {color:var(--muted);font-size:clamp(.9rem,7cqi,1.05rem);font-weight:400}
 :where(.graphite-widget) .timeline {color:var(--ink);overflow-wrap:anywhere}
