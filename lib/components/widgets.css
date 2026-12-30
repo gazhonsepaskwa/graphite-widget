@@ -35,6 +35,94 @@
 .graphite-widget .profile-card > .widget-label {display:none}
 .graphite-widget .profile-header {padding-block:.3rem}
 .graphite-widget .profile-identity > .profile-bio {margin-top:.7rem;color:var(--muted)}
+.rendered.graphite-widget:has(> .responsive-profile) {
+  container:profile / size;
+  contain-intrinsic-block-size:15rem;
+  height:100%;
+  padding:0;
+  overflow:clip;
+}
+:where(.graphite-widget) > .responsive-profile {height:100%}
+:where(.graphite-widget) .responsive-profile .profile-header {
+  --profile-name-lines:2;
+  --profile-role-lines:2;
+  --profile-bio-lines:8;
+  box-sizing:border-box;
+  height:100%;
+  grid-template-columns:auto minmax(0,36rem);
+  justify-content:center;
+  gap:clamp(.35rem,min(3cqw,5cqh),1.5rem);
+  padding:clamp(.25rem,min(4cqw,5cqh),1.25rem);
+}
+:where(.graphite-widget) .responsive-profile .profile-avatar {width:min(27cqw,63cqh,14rem)}
+:where(.graphite-widget) .responsive-profile .profile-avatar:not(:has(.profile-portrait:not([hidden]))) {
+  width:min(21cqw,64cqh,9rem);
+  aspect-ratio:1;
+}
+:where(.graphite-widget) .responsive-profile .profile-initials {font-size:clamp(.85rem,min(7cqw,15cqh),3rem)}
+:where(.graphite-widget) .responsive-profile .profile-identity {
+  display:grid;
+  gap:clamp(.15rem,1.5cqh,.5rem);
+  min-width:0;
+}
+:where(.graphite-widget) .responsive-profile .profile-identity > :is(.widget-value,.profile-role,.profile-bio) {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  margin:0;
+}
+:where(.graphite-widget) .responsive-profile .widget-value {
+  font-size:clamp(1rem,min(7cqw,17cqh),2.75rem);
+  -webkit-line-clamp:var(--profile-name-lines);
+}
+:where(.graphite-widget) .responsive-profile .profile-role {
+  font-size:clamp(.8rem,min(4cqw,11cqh),1.125rem);
+  line-height:1.2;
+  -webkit-line-clamp:var(--profile-role-lines);
+}
+:where(.graphite-widget) .responsive-profile .profile-identity > .profile-role:empty {display:none}
+:where(.graphite-widget) .responsive-profile .profile-bio {
+  font-size:clamp(.85rem,min(4cqw,10cqh),1rem);
+  line-height:1.35;
+  -webkit-line-clamp:var(--profile-bio-lines);
+}
+@container profile (aspect-ratio < 1) and (height >= 15rem) {
+  :where(.graphite-widget) .responsive-profile .profile-header {
+    grid-template-columns:minmax(0,32rem);
+    align-content:center;
+    justify-items:center;
+    text-align:center;
+  }
+  :where(.graphite-widget) .responsive-profile .profile-avatar {width:min(68cqw,32cqh,13rem)}
+  :where(.graphite-widget) .responsive-profile .profile-avatar:not(:has(.profile-portrait:not([hidden]))) {
+    width:min(48cqw,24cqh,9rem);
+  }
+}
+@container profile (height < 27rem) {
+  :where(.graphite-widget) .responsive-profile .profile-header {--profile-bio-lines:5}
+}
+@container profile (height < 19rem) {
+  :where(.graphite-widget) .responsive-profile .profile-header {--profile-bio-lines:3}
+}
+@container profile (height < 11rem) {
+  :where(.graphite-widget) .responsive-profile .profile-header {--profile-bio-lines:2}
+}
+@container profile (height < 7rem) {
+  :where(.graphite-widget) .responsive-profile .profile-header {
+    --profile-name-lines:1;
+    --profile-role-lines:1;
+    --profile-bio-lines:1;
+  }
+}
+@container profile (height < 4.5rem) {
+  :where(.graphite-widget) .responsive-profile .profile-bio {
+    position:absolute;
+    width:1px;
+    height:1px;
+    clip-path:inset(50%);
+  }
+}
 .graphite-widget .chart-axis {stroke:var(--line)}
 .rendered.graphite-widget:has(> meeting-agenda) {height:100%}
 .rendered.graphite-widget:has(> .responsive-chart) {height:100%;padding-block:clamp(.25rem,1vw,.75rem)}
