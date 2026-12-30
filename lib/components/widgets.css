@@ -41,8 +41,21 @@
 :where(.graphite-widget) .responsive-chart {display:flex;flex-direction:column;gap:.25rem;height:100%}
 .rendered.graphite-widget .responsive-chart > .widget-label {margin:0}
 :where(.graphite-widget) .chart-plot {position:relative;flex:1 1 auto;width:100%;min-height:2.75rem;aspect-ratio:640/270}
+:where(.graphite-widget) .horizontal-bar-plot {overflow:auto}
 :where(.graphite-widget) .chart-plot > .chart {position:absolute;inset:0;width:100%;height:100%}
-.graphite-widget :is(.pie-chart,.period-schedule) {
+:where(.graphite-widget) .compact-chart .axis-label {font-size:10px}
+:where(.graphite-widget) .pie-plot {display:flex;align-items:center;justify-content:center;gap:12px}
+:where(.graphite-widget) .pie-plot > .pie-chart {position:static;flex:0 1 auto;width:auto;height:100%;min-width:0;min-height:0;aspect-ratio:1}
+:where(.graphite-widget) .pie-plot.pie-legend-below {flex-direction:column}
+:where(.graphite-widget) .pie-plot.pie-legend-below > .pie-chart {flex:1 1 0%;width:100%;height:auto}
+:where(.graphite-widget) .pie-legend {
+  display:grid;flex:none;align-content:start;gap:.17em .85em;max-width:100%;max-height:100%;overflow:auto;
+  margin:0;padding:0;list-style:none;color:var(--ink);font:550 12px/1.3 system-ui,sans-serif;
+}
+:where(.graphite-widget) .pie-legend-below > .pie-legend {max-height:45%}
+:where(.graphite-widget) .pie-legend li {display:flex;align-items:center;gap:.5em;min-width:0;overflow-wrap:anywhere}
+:where(.graphite-widget) .pie-legend .legend-dot {flex:none;width:.72em;height:.72em;margin:0}
+.graphite-widget :is(.pie-chart,.pie-plot,.period-schedule) {
   --series-2:var(--graphite-apricot);
   --series-3:var(--graphite-lilac);
   --series-4:var(--graphite-sky);
@@ -50,6 +63,22 @@
   --series-6:var(--graphite-lime);
 }
 .graphite-widget .stock-heading .widget-value, .graphite-widget .gen-list-item::marker {color:var(--accent)}
+:where(.graphite-widget) .responsive-stock {container-type:size;contain-intrinsic-block-size:16rem}
+:where(.graphite-widget) .stock-controls {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;min-width:0}
+:where(.graphite-widget) .responsive-stock .stock-heading {
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .65rem;overflow-wrap:anywhere;line-height:1.15;
+}
+:where(.graphite-widget) .responsive-stock .widget-value {font-size:clamp(1.05rem,.75rem + 4cqmin,2.1rem)}
+:where(.graphite-widget) .responsive-stock .stock-ranges {flex-wrap:nowrap;gap:.25rem;overflow-x:auto;margin:0;padding:2px}
+:where(.graphite-widget) .responsive-stock .stock-ranges button {
+  flex:none;min-height:clamp(1.5rem,1.23rem + 2.4cqmin,2.25rem);padding:.13em .72em;
+  font-size:clamp(.72rem,.62rem + 1.1cqmin,1.02rem);white-space:nowrap;outline-offset:-2px;
+}
+:where(.graphite-widget) .responsive-stock .chart-legend {
+  font-size:clamp(.72rem,.55rem + 2.4cqmin,1.125rem);line-height:1.2;overflow-wrap:anywhere;
+}
+:where(.graphite-widget) .responsive-stock .legend-dot {width:.67em;height:.67em}
+:where(.graphite-widget) .responsive-stock > .widget-facts:empty {display:none}
 .graphite-widget .gen-table :is(td,th) {padding:.55rem .65rem}
 .graphite-widget .gen-table th {color:var(--accent)}
 .graphite-widget > .gen-table-wrap .gen-table {margin:0}
