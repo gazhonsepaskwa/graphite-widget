@@ -5,6 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Application isolée</title>
   <style>
+    :root { scrollbar-width: none; }
     body { margin: 0; }
     iframe { display: block; width: 100%; height: 100vh; border: 0; }
   </style>
@@ -20,6 +21,7 @@
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+  :where(*) { scrollbar-width: none; }
   :root {
     color-scheme: ${theme} !important;
     --color-background-primary: light-dark(#fff, #242424);

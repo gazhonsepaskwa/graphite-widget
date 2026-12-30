@@ -30,11 +30,13 @@
   font: 1rem/1.45 system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
+:where(.graphite-widget, .graphite-widget *, .tile-widget:has(> .graphite-widget)) {scrollbar-width:none}
 .graphite-widget > :is(.widget,.gen-card) {margin:0;padding:0;border:0}
 .graphite-widget .profile-card > .widget-label {display:none}
 .graphite-widget .profile-header {padding-block:.3rem}
 .graphite-widget .profile-identity > .profile-bio {margin-top:.7rem;color:var(--muted)}
 .graphite-widget .chart-axis {stroke:var(--line)}
+.rendered.graphite-widget:has(> meeting-agenda) {height:100%}
 .rendered.graphite-widget:has(> .responsive-chart) {height:100%;padding-block:clamp(.25rem,1vw,.75rem)}
 :where(.graphite-widget) .responsive-chart {display:flex;flex-direction:column;gap:.25rem;height:100%}
 .rendered.graphite-widget .responsive-chart > .widget-label {margin:0}
