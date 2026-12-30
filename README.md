@@ -1,10 +1,12 @@
 # Graphite Doux
 
-Bibliothèque web autonome de 23 widgets en modules JavaScript natifs. `index.html` affiche un exemple de chaque widget avec les données de `examples.mjs`.
+Graphite Doux est une bibliothèque web autonome conçue pour accélérer la génération de tableaux de bord par IA. Le modèle choisit parmi 23 widgets prêts à l’emploi et fournit leurs données en JSON. Les widgets se chargent du rendu et s’adaptent aux dimensions des tuiles. Cette lib n'expose pas de mcp, elle est faite pour etre utiliser avec un mcp.
+
+![Tableau de bord du lancement du portail de retours, avec ordre du jour, courbe de réussite, indicateurs, tableau d’actions et planning.](docs/dashboard-example.png)
 
 ## Ouvrir la démo
 
-Depuis ce dossier, le lanceur fourni démarre un serveur HTTP statique en Python.
+La démo présente les 23 widgets en JavaScript natif avec les données de [examples.mjs](examples.mjs). Depuis ce dossier, démarrez le serveur HTTP statique avec Python.
 
 ```sh
 python3 serve.py
