@@ -524,8 +524,8 @@
 :where(.graphite-widget) .gen-text > .gen-h3 {font-size:clamp(1.25rem,2vw,1.8rem)}
 :where(.graphite-widget) .gen-large-text {font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2}
 :where(.graphite-widget) .gen-small-text {font-size:.875rem}
-.graphite-widget:has(> :is(.text-scroll-frame,.list-scroll-frame)) {padding:0}
-:where(.graphite-widget) :is(.text-scroll,.list-scroll) {
+.graphite-widget:has(> :is(.text-scroll-frame,.list-scroll-frame,.panel-scroll-frame)) {padding:0}
+:where(.graphite-widget) :is(.text-scroll,.list-scroll,.panel-scroll) {
   display:flex;
   flex-direction:column;
   justify-content:safe center;
@@ -585,6 +585,51 @@
     column-gap:2.7em;
   }
 }
+:where(.graphite-widget) .panel-scroll > .gen-card {
+  --panel-title-size:clamp(1.05rem,5.25cqi,1.7rem);
+  flex:none;
+  box-sizing:border-box;
+  max-inline-size:min(100%,74ch);
+  gap:clamp(.3rem,1.25cqi,.75rem);
+  padding:clamp(.5rem,3cqi,1.2rem);
+  border:0;
+  background:transparent;
+  font-size:clamp(.9rem,3.8cqi,1.1rem);
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+:where(.graphite-widget) .panel-scroll > .gen-card[data-compact] {
+  --panel-title-size:clamp(1rem,4cqi,1.3rem);
+  gap:.25rem;
+  padding:.35rem clamp(.35rem,2cqi,.75rem);
+  font-size:.875rem;
+  line-height:1.32;
+}
+:where(.graphite-widget) .panel-scroll .gen-row {gap:.25rem .5rem}
+:where(.graphite-widget) .panel-scroll .gen-row > .gen-row {
+  min-inline-size:0;
+  max-inline-size:100%;
+  flex-wrap:nowrap;
+  align-items:baseline;
+}
+.rendered.graphite-widget .panel-scroll .gen-title {
+  min-inline-size:0;
+  margin:0;
+  font-size:var(--panel-title-size);
+}
+:where(.graphite-widget) .panel-scroll .gen-row .generated-icon {
+  align-self:start;
+  inline-size:1.15em;
+  block-size:1.15em;
+  margin:0;
+}
+:where(.graphite-widget) .panel-scroll .gen-badge {
+  display:block;
+  align-self:center;
+  max-inline-size:100%;
+}
+:where(.graphite-widget) .panel-scroll .gen-text {white-space:pre-line}
+:where(.graphite-widget) .panel-scroll .gen-text:empty {display:none}
 .rendered.graphite-widget:has(> :is(.mermaid-preview,.stage-diagram)) {display:flex;flex-direction:column;height:100%}
 :where(.graphite-widget) > :is(.mermaid-preview,.stage-diagram) {display:block;flex:1 1 auto;width:100%;min-height:0}
 :where(.graphite-widget) > .mermaid-preview {height:clamp(16rem,42vh,30rem);border:0}
