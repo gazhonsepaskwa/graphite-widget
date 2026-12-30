@@ -5,9 +5,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Application isolée</title>
   <style>
-    :root { scrollbar-width: none; }
-    body { margin: 0; }
-    iframe { display: block; width: 100%; height: 100vh; border: 0; }
+    :root { height: 100%; scrollbar-width: none; color-scheme: light dark; background: light-dark(#fff, #242424); }
+    body { height: 100%; margin: 0; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
@@ -66,6 +66,7 @@
       port = event.ports[0];
       iconSource = typeof event.data.iconSource === 'string' ? event.data.iconSource : '';
       scheme = event.data.scheme === 'dark' ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = scheme;
       port.onmessage = ({ data }) => show(data);
       show(event.data.html);
     } else if (preview && event.source === preview.contentWindow && Number.isFinite(event.data?.height)) {
