@@ -257,7 +257,7 @@
   margin-inline:auto;
   container-type:inline-size;
 }
-:where(.graphite-widget) .metric {min-width:0;color:var(--ink);text-align:center;overflow-wrap:anywhere}
+:where(.graphite-widget) .metric {display:block;min-width:0;color:var(--ink);text-align:center;overflow-wrap:anywhere}
 :where(.graphite-widget) .metric p {margin:0}
 :where(.graphite-widget) .metric-label {font-size:clamp(1.1rem,2vw,1.5rem)}
 :where(.graphite-widget) .metric-reading {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.2rem clamp(.55rem,4cqi,.8rem)}
@@ -270,6 +270,76 @@
 }
 :where(.graphite-widget) .metric-unit {font-size:clamp(.875rem,9cqi,2rem)}
 :where(.graphite-widget) .metric-comparison {color:var(--muted);font-size:clamp(.9rem,7cqi,1.05rem);font-weight:400}
+.graphite-widget[data-metric-fit] {
+  height:100%;
+  padding:0;
+  container:metric / size;
+}
+:where(.graphite-widget[data-metric-fit]) > .metric {
+  box-sizing:border-box;
+  max-height:100cqh;
+  padding:clamp(.125rem,2cqh,1rem) clamp(.25rem,3cqw,1.5rem);
+  overflow:auto;
+}
+:where(.graphite-widget[data-metric-fit]) .metric-label {
+  min-width:0;
+  font-size:clamp(.75rem,min(10cqw,19cqh),1.5rem);
+  line-height:1.15;
+}
+:where(.graphite-widget[data-metric-fit]) .metric-label-truncated {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(.graphite-widget[data-metric-fit]) .metric-reading {min-width:0;gap:.125rem .4rem;line-height:1.15}
+:where(.graphite-widget[data-metric-fit]) .metric-value {
+  max-width:100%;
+  font-size:clamp(.75rem,min(36cqw,calc(140cqw / var(--metric-value-length)),38cqh),var(--metric-value-max,7.5rem));
+}
+:where(.graphite-widget[data-metric-fit]) .metric-unit {max-width:100%;font-size:clamp(.75rem,min(9cqw,17cqh),2rem)}
+:where(.graphite-widget[data-metric-fit]) .metric-comparison {font-size:clamp(.7rem,min(8cqw,13cqh),1.05rem);line-height:1.2}
+@container metric (width < 9rem) {
+  :where(.graphite-widget[data-metric-fit]) .metric-value {letter-spacing:-.035em}
+}
+@container metric (aspect-ratio >= 4/1) {
+  :where(.graphite-widget[data-metric-fit]) > .metric {
+    --metric-value-max:2.4rem;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:center;
+    gap:.2rem clamp(.5rem,2cqw,1.35rem);
+  }
+  :where(.graphite-widget[data-metric-fit]) .metric-label {font-size:clamp(.75rem,12cqh,1.125rem)}
+  :where(.graphite-widget[data-metric-fit]) .metric-unit {font-size:clamp(.75rem,10cqh,1.15rem)}
+  :where(.graphite-widget[data-metric-fit]) .metric-comparison {
+    max-width:100%;
+    overflow:hidden;
+    white-space:nowrap;
+    font-size:clamp(.7rem,13cqh,.875rem);
+  }
+}
+.graphite-widget[data-metric-rotation] {
+  position:relative;
+  height:100%;
+  padding:clamp(.25rem,.35vw,.5rem);
+  container-type:size;
+  overflow:hidden;
+}
+.graphite-widget[data-metric-rotation="right"] {--metric-turn:90deg}
+.graphite-widget[data-metric-rotation="left"] {--metric-turn:-90deg}
+:where(.graphite-widget[data-metric-rotation]) > .metric {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:100cqh;
+  max-height:100cqw;
+  overflow:auto;
+  transform:translate(-50%,-50%) rotate(var(--metric-turn));
+}
+:where(.graphite-widget[data-metric-rotation]) .metric-label {font-size:clamp(.75rem,13cqw,1.35rem);line-height:1.15}
+:where(.graphite-widget[data-metric-rotation]) .metric-reading {gap:.125rem .4rem;line-height:1.15}
+:where(.graphite-widget[data-metric-rotation]) .metric-value {
+  font-size:clamp(.875rem,min(36cqh,calc(150cqh / var(--metric-value-length)),34cqw),4.5rem);
+}
+:where(.graphite-widget[data-metric-rotation]) .metric-unit {font-size:clamp(.75rem,14cqw,1.15rem)}
+:where(.graphite-widget[data-metric-rotation]) .metric-comparison {font-size:clamp(.7rem,12cqw,.95rem);line-height:1.2}
 :where(.graphite-widget) .timeline {color:var(--ink);overflow-wrap:anywhere}
 :where(.graphite-widget) .timeline-title {font-size:clamp(1.35rem,2vw,1.8rem);margin:.3rem 0 1.1rem}
 :where(.graphite-widget) .timeline-events {list-style:none;padding:0;margin:0}
