@@ -500,6 +500,35 @@
 :where(.graphite-widget) .gen-text > .gen-h3 {font-size:clamp(1.25rem,2vw,1.8rem)}
 :where(.graphite-widget) .gen-large-text {font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2}
 :where(.graphite-widget) .gen-small-text {font-size:.875rem}
+.graphite-widget:has(> .text-scroll-frame) {padding:0}
+:where(.graphite-widget) .text-scroll {
+  display:flex;
+  flex-direction:column;
+  justify-content:safe center;
+  align-items:center;
+  container:text-scroll / inline-size;
+}
+:where(.graphite-widget) .text-scroll > .gen-text {
+  --text-heading-size:clamp(1.35rem,7.8cqi,3.5rem);
+  flex:none;
+  box-sizing:border-box;
+  max-inline-size:min(100%,72ch);
+  padding:clamp(.5rem,3cqi,1.5rem);
+  font-size:clamp(.9rem,3.8cqi,1.125rem);
+  overflow-wrap:anywhere;
+  white-space:pre-line;
+}
+:where(.graphite-widget) .text-scroll > .gen-text[data-compact] {
+  --text-heading-size:clamp(1.25rem,5.8cqi,2rem);
+  padding:.35rem clamp(.35rem,2cqi,.75rem);
+  font-size:.875rem;
+  line-height:1.32;
+}
+:where(.graphite-widget) .text-scroll .gen-text > .gen-h1 {font-size:var(--text-heading-size)}
+:where(.graphite-widget) .text-scroll .gen-text > .gen-h2 {font-size:max(1.2em,calc(.78 * var(--text-heading-size)))}
+:where(.graphite-widget) .text-scroll .gen-text > .gen-h3 {font-size:max(1.1em,calc(.62 * var(--text-heading-size)))}
+:where(.graphite-widget) .text-scroll .gen-large-text {font-size:1.4em}
+:where(.graphite-widget) .text-scroll .gen-small-text {font-size:max(.75rem,.85em)}
 .rendered.graphite-widget:has(> :is(.mermaid-preview,.stage-diagram)) {display:flex;flex-direction:column;height:100%}
 :where(.graphite-widget) > :is(.mermaid-preview,.stage-diagram) {display:block;flex:1 1 auto;width:100%;min-height:0}
 :where(.graphite-widget) > .mermaid-preview {height:clamp(16rem,42vh,30rem);border:0}
