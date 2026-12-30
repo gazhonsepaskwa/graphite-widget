@@ -327,6 +327,30 @@
 .rendered.graphite-widget.vector-widget {height:100%;overflow:clip}
 .vector-widget > .simulation-svg {height:100%}
 .graphite-widget > .math-block {font-size:clamp(2rem,4vw,3rem)}
+.graphite-widget:has(> .math-scroll-frame) {padding:0}
+:where(.graphite-widget) .math-scroll {
+  display:flex;
+  flex-direction:column;
+  justify-content:safe center;
+  container-type:inline-size;
+}
+:where(.graphite-widget) .math-scroll > .math-block {
+  box-sizing:border-box;
+  flex:none;
+  align-self:safe center;
+  inline-size:max-content;
+  max-inline-size:none;
+  overflow:visible;
+  padding:clamp(.3rem,1.8cqi,.8rem);
+  font-size:var(--math-font-size,3rem);
+  line-height:1.15;
+}
+:where(.graphite-widget) .math-scroll > .math-block:has(> code) {
+  max-inline-size:100%;
+  font-size:clamp(.875rem,4cqi,1.125rem);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
 .graphite-widget:has(> :is(.app-block,.widget-scroll-frame,.gen-table-wrap)) {overflow:hidden}
 .graphite-widget > .app-block {border:0;border-radius:0}
 
